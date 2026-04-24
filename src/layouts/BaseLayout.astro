@@ -1,0 +1,75 @@
+---
+/**
+ * BaseLayout — wraps every generated page with:
+ *  - theme CSS variables (chosen by Claude per project)
+ *  - global styles
+ *  - SEO meta tags
+ *  - Google Fonts link (Inter + whatever theme needs)
+ */
+interface Props {
+  title: string;
+  description: string;
+  themeName?: "modern-minimal" | "elegant-serif" | "bold-startup";
+  ogImage?: string;
+  canonicalUrl?: string;
+}
+
+const {
+  title,
+  description,
+  themeName = "modern-minimal",
+  ogImage,
+  canonicalUrl,
+} = Astro.props;
+
+// Import chosen theme's CSS variables
+import "../themes/modern-minimal.css";
+import "../themes/elegant-serif.css";
+import "../themes/bold-startup.css";
+---
+
+<!doctype html>
+<html lang="en" data-theme={themeName}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    {/* Open Graph */}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+
+    {/* Twitter */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    {/* Fonts — load all three sets Claude might pick; only active theme uses */}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="font-body text-brand-text bg-brand-bg antialiased">
+    <slot />
+
+    <!--
+      Theme scoping: the chosen theme's :root block sets CSS variables;
+      data-theme attribute is here for future per-theme overrides if needed.
+    -->
+    <style is:global define:vars={{}}>
+      /* Only activate chosen theme's :root variables */
+      html:not([data-theme="modern-minimal"]) { }
+      body { min-height: 100vh; }
+    </style>
+  </body>
+</html>

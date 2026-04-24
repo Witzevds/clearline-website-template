@@ -1,0 +1,96 @@
+---
+/**
+ * SAMPLE PAGE — this is what Claude will generate for each project.
+ *
+ * Claude's job:
+ *  1. Pick ONE variant per section (header, hero, features, contact, footer)
+ *  2. Pick ONE theme (set `themeName` on BaseLayout)
+ *  3. Fill in all content from the questionnaire + Figma design
+ *  4. Update the <BaseLayout title/description/ogImage> SEO fields
+ *
+ * Below: an example assembly showing how components plug together.
+ * Replace content with real project data.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { HeaderWithCTA } from "../components/headers/HeaderWithCTA";
+import { HeroSplit } from "../components/heroes/HeroSplit";
+import { Features3Col } from "../components/features/Features3Col";
+import { ContactForm } from "../components/contact/ContactForm";
+import { FooterSimple } from "../components/footers/FooterSimple";
+---
+
+<BaseLayout
+  title="Acme — Modern SaaS Landing"
+  description="Acme helps teams ship faster with AI-powered automation."
+  themeName="modern-minimal"
+  ogImage="/og-image.png"
+>
+  <HeaderWithCTA
+    client:load
+    logoText="Acme"
+    navLinks={[
+      { label: "Features", href: "#features" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "Contact", href: "#contact" },
+    ]}
+    ctaText="Get started"
+    ctaHref="#contact"
+  />
+
+  <main>
+    <HeroSplit
+      client:load
+      eyebrow="AI-native workflow"
+      headline="Ship 10x faster with automated workflows"
+      subheadline="Acme replaces the 6 tools your team hates with one AI-powered platform that just works."
+      primaryCtaText="Start free trial"
+      primaryCtaHref="#contact"
+      secondaryCtaText="Watch demo"
+      secondaryCtaHref="#demo"
+      imageUrl="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80"
+      imageAlt="Team collaboration dashboard"
+    />
+
+    <Features3Col
+      client:load
+      eyebrow="Why Acme"
+      headline="Everything your team needs — and nothing they don't"
+      subheadline="Built for modern teams that ship every day."
+      features={[
+        {
+          icon: "⚡",
+          title: "Lightning fast",
+          description: "Native-speed performance on every device. No loading screens, no jank.",
+        },
+        {
+          icon: "🔐",
+          title: "Enterprise security",
+          description: "SOC 2 Type II certified. End-to-end encryption. GDPR-compliant by default.",
+        },
+        {
+          icon: "🤖",
+          title: "AI-powered",
+          description: "Claude-powered automations handle the boring stuff while you focus on shipping.",
+        },
+      ]}
+    />
+
+    <ContactForm
+      client:load
+      eyebrow="Get in touch"
+      headline="Ready to ship faster?"
+      subheadline="Drop us a message — we'll get back within 24 hours."
+      submitHref="mailto:hello@acme.com"
+    />
+  </main>
+
+  <FooterSimple
+    client:load
+    companyName="Acme"
+    tagline="Ship faster with AI-powered workflows."
+    socialLinks={[
+      { platform: "twitter", url: "https://twitter.com/acme" },
+      { platform: "linkedin", url: "https://linkedin.com/company/acme" },
+    ]}
+  />
+</BaseLayout>

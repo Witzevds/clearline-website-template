@@ -1,0 +1,27 @@
+/* ─── Bold Startup Theme ─────────────────────────────────────────────────
+ * Bold, vibrant, high-contrast, modern. Attention-grabbing.
+ * Good for: startups, tech products, agencies, creative studios
+ *
+ * Activates when <html data-theme="bold-startup">.
+ */
+[data-theme="bold-startup"] {
+  /* Colors */
+  --color-primary: #0A0A0A;       /* near-black */
+  --color-secondary: #404040;     /* neutral-700 */
+  --color-accent: #7C3AED;        /* violet-600 — bold purple accent */
+  --color-bg: #FFFFFF;
+  --color-surface: #FAFAFA;       /* neutral-50 */
+  --color-text: #0A0A0A;
+  --color-muted: #737373;         /* neutral-500 */
+  --color-border: #E5E5E5;        /* neutral-200 */
+
+  /* Typography */
+  --font-heading: "Space Grotesk", "system-ui", sans-serif;
+  --font-body: "Inter", "system-ui", sans-serif;
+
+  /* Scale */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}

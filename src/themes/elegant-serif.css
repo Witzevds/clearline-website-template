@@ -1,0 +1,27 @@
+/* ─── Elegant Serif Theme ────────────────────────────────────────────────
+ * Refined, serif headings, warm neutrals, editorial feel.
+ * Good for: lawyers, consultancies, real estate, luxury brands
+ *
+ * Activates when <html data-theme="elegant-serif">.
+ */
+[data-theme="elegant-serif"] {
+  /* Colors */
+  --color-primary: #1C1917;       /* stone-900 — main text */
+  --color-secondary: #57534E;     /* stone-600 — secondary text */
+  --color-accent: #B45309;        /* amber-700 — refined accent */
+  --color-bg: #FAFAF9;            /* stone-50 — warm background */
+  --color-surface: #F5F5F4;       /* stone-100 — subtle sections */
+  --color-text: #1C1917;
+  --color-muted: #A8A29E;         /* stone-400 */
+  --color-border: #E7E5E4;        /* stone-200 */
+
+  /* Typography */
+  --font-heading: "Playfair Display", "Georgia", serif;
+  --font-body: "Inter", "system-ui", sans-serif;
+
+  /* Scale */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+}
